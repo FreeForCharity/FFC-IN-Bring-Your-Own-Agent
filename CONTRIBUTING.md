@@ -8,7 +8,8 @@ You bring your own agent and your own account. You stay responsible for what it 
    Get one small change merged.
 2. **Join** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    that says who at Free For Charity knows you.
-3. **Do real tasks** from the [live list](README.md#the-live-task-list).
+3. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
+   [that charity comes first](SPARE-CAPACITY.md).
 
 ## Each task
 
