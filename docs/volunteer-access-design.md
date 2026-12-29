@@ -8,6 +8,15 @@ decides whether it does.
 One group of volunteers gets access to the repos of sites that aren't live. When a site goes live, the group
 comes off that repo. From then on volunteers work there from [their own copies](../WORKING-WITHOUT-ACCESS.md).
 
+## Where this fits on the contributor ladder
+
+Free For Charity already has a [contributor ladder](https://ffcadmin.org/contributor-ladder/): Contributor, Unpaid Intern, Paid Intern, Mentor, Maintainer. This design
+uses those steps and doesn't add a second ladder.
+
+It differs in one place. The ladder names write access only at Maintainer. Here it could come earlier, but only on
+sites that aren't live, and only until they go live. Which step would open the group, and which step makes someone
+an approver, is still to be decided.
+
 ## What access is needed for what
 
 | Work | No access, with a fork | Triage | Write |

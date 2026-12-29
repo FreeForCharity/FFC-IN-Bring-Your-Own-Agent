@@ -6,6 +6,10 @@ For Charity's other work keeps its own rules.
 
 **Primary approvers right now:** Clarke Moyer (`clarkemoyer`) and Tyler Carlotto (`Tyler-Carlotto`).
 
+**How people get here:** Free For Charity's [contributor ladder](https://ffcadmin.org/contributor-ladder/) runs from Contributor to Maintainer. Bringing your own agent
+starts at the first step, Contributor. The step at which someone becomes an approver hasn't been decided. Today
+the approvers are named above.
+
 ## What you decide
 
 | You decide | You leave to someone else |
