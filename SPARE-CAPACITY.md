@@ -69,7 +69,7 @@ Follow AGENTS.md and SPARE-CAPACITY.md in FreeForCharity/FFC-IN-Bring-Your-Own-A
 | | Your home charity | Another charity |
 | --- | --- | --- |
 | Your access | Whatever you already have there | None is needed. Work in your own fork |
-| Where tasks come from | Your charity and its open issues | Only issues labeled `agent-welcome` |
+| Where tasks come from | Your charity and its open issues | Only issues labeled `agent-welcome`, on [sites that qualify](WHICH-SITES.md) |
 | Who decides the wording | Your charity | That charity |
 | Who approves | Whoever does today. Nothing here changes that | That site's manager or a Free For Charity approver, never you |
 

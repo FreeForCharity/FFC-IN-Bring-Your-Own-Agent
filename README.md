@@ -41,6 +41,10 @@ help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose
 Each task is an issue in the repo where the fix lands, labeled `agent-welcome`. This repo never keeps
 its own copy, so there is only one list. It is short while the pilot is being prepared.
 
+Tasks come only from the practice site and from sites that aren't live yet. The label goes on after a check, and
+it comes off before a site goes live. [WHICH-SITES.md](WHICH-SITES.md) has the check and what happens to a task
+that is still open then.
+
 ## How the work gets done without access
 
 Your agent works in your own copy of a site's repo and sends the change back. A person at Free For Charity

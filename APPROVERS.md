@@ -11,7 +11,7 @@ For Charity's other work keeps its own rules.
 | You decide | You leave to someone else |
 | --- | --- |
 | Whether a volunteer's pull request is merged | Your own work, and anything your own agent made. The other approver decides |
-| Whether an issue is ready for `agent-welcome` | Domains, DNS, donations, secrets, workflows and access. They keep their own approval steps |
+| Whether an issue is ready for `agent-welcome`, and whether its [site qualifies](WHICH-SITES.md) | Domains, DNS, donations, secrets, workflows and access. They keep their own approval steps |
 | Who is added to [VOUCHED.md](VOUCHED.md) | What a charity's site says. Its own site manager or the charity decides |
 | When a quiet claim is over | |
 
