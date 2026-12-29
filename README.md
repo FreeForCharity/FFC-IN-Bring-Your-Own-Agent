@@ -23,6 +23,7 @@ more sites without paying for the AI or having one person review every change.
 
 1. **Read the rules.** [CONTRIBUTING.md](CONTRIBUTING.md) is for you. [AGENTS.md](AGENTS.md) is for
    your agent. [SAFETY.md](SAFETY.md) is for both.
+   **Approver?** Start with [APPROVERS.md](APPROVERS.md), then do the [run-through](RUN-THROUGH.md).
 2. **Practice.** Make your first low-risk change on
    [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
    It is a practice site, so it is a safe place to learn.
@@ -39,6 +40,12 @@ help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose
 
 Each task is an issue in the repo where the fix lands, labeled `agent-welcome`. This repo never keeps
 its own copy, so there is only one list. It is short while the pilot is being prepared.
+
+## How the work gets done without access
+
+Your agent works in your own copy of a site's repo and sends the change back. A person at Free For Charity
+reads it and merges it. [WORKING-WITHOUT-ACCESS.md](WORKING-WITHOUT-ACCESS.md) has the four steps, what each
+kind of agent can do, and what doesn't work from a copy.
 
 ## What you never do
 
