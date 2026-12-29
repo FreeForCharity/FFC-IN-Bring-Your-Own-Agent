@@ -14,7 +14,7 @@ You bring your own agent and your own account. You stay responsible for what it 
 ## Each task
 
 1. Claim it, as [AGENTS.md](AGENTS.md#claiming) describes.
-2. Let your agent do the work on a branch or in your own fork.
+2. Let your agent do the work [in your own fork](WORKING-WITHOUT-ACCESS.md).
 3. Read the whole change yourself. Run the checks that the issue lists.
 4. Open one pull request in the repo where the task lives. Fill in the template.
 5. Answer the reviewer yourself. Don't leave your agent to argue.
@@ -28,7 +28,7 @@ You bring your own agent and your own account. You stay responsible for what it 
 | Everything else open to volunteers | A Free For Charity approver |
 
 The Free For Charity approvers right now are Clarke Moyer (`clarkemoyer`), founder, and Tyler Carlotto
-(`Tyler-Carlotto`), secretary. Nobody approves their own work.
+(`Tyler-Carlotto`), secretary. Nobody approves their own work. [APPROVERS.md](APPROVERS.md) describes the role.
 
 ## Thanks, not prizes
 

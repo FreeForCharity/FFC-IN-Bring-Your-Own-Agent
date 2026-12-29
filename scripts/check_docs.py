@@ -7,7 +7,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REQUIRED = [
     "README.md", "AGENTS.md", "CONTRIBUTING.md", "SAFETY.md", "PROVIDER-RULES.md", "VOUCHED.md",
-    "SPARE-CAPACITY.md",
+    "SPARE-CAPACITY.md", "APPROVERS.md", "WORKING-WITHOUT-ACCESS.md", "RUN-THROUGH.md",
     "LICENSE", ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/agent-task.yml",
     ".github/ISSUE_TEMPLATE/join.yml",
 ]
