@@ -1,0 +1,34 @@
+name: Task for a volunteer's agent
+description: For maintainers. One small, public task that is safe for a volunteer's agent.
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What will be better for the charity, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files it may change
+      description: List them. The agent changes nothing else.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Done when
+      description: Checks the volunteer runs before sending the change.
+    validations:
+      required: true
+  - type: input
+    id: approver
+    attributes:
+      label: Who approves
+      description: The charity's site manager or a Free For Charity approver.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: A maintainer adds the `agent-welcome` label after checking the task against the "Never touch" list in AGENTS.md.
