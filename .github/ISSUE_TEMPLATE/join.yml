@@ -1,0 +1,37 @@
+name: Join with your own agent
+description: Ask to be cleared for real charity tasks after your first practice change.
+body:
+  - type: markdown
+    attributes:
+      value: This form is public. Don't put your email, phone number or any private details in it.
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent will you use?
+      placeholder: Claude Code, Codex, Antigravity, Copilot
+    validations:
+      required: true
+  - type: input
+    id: practice
+    attributes:
+      label: Link to your merged practice change
+    validations:
+      required: true
+  - type: input
+    id: voucher
+    attributes:
+      label: Who at Free For Charity knows you?
+      description: A GitHub name is enough. If nobody does yet, write "nobody yet".
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Your part
+      options:
+        - label: I run the agent on my own account and will never share a login, key or credits.
+          required: true
+        - label: I read every change myself before I send it.
+          required: true
+        - label: My GitHub name may be listed in VOUCHED.md.
+          required: true

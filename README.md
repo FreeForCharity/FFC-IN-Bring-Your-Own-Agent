@@ -1,2 +1,44 @@
-# FFC-IN-Bring-Your-Own-Agent
-The shared task brain for volunteers who bring their own AI agent to help small charities: rules, safety and where to find work across every Free For Charity site.
+# Bring Your Own Agent
+
+Run your own AI agent on your own account, and point it at work that helps small charities.
+
+[Free For Charity](https://freeforcharity.org) gives small US charities free websites and digital
+infrastructure. This repo is the shared task brain for volunteers' agents across every charity site:
+what to work on, where it lives, and the rules that keep charities safe.
+
+**Status:** being set up. The first pilot is planned for January 6 to February 3, 2027.
+
+## Goal
+
+Let people put their own AI agents to work for small charities, so Free For Charity can look after
+more sites without paying for the AI or having one person review every change.
+
+| Measure | How it is counted |
+| --- | --- |
+| Accepted work | Changes merged each month with an approval from someone other than the author |
+| Founder time | Share of those changes that needed the founder's review |
+| Cost per website managed | Yearly cost, including Free For Charity's own AI spending, divided by live sites |
+
+## Start here
+
+1. **Read the rules.** [CONTRIBUTING.md](CONTRIBUTING.md) is for you. [AGENTS.md](AGENTS.md) is for
+   your agent. [SAFETY.md](SAFETY.md) is for both.
+2. **Practice.** Make your first low-risk change on
+   [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+   It is a practice site, so it is a safe place to learn.
+3. **Join.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
+   once your first change is merged.
+4. **Pick real work.** Take an unclaimed task from the live list below.
+
+## The live task list
+
+[Open tasks for volunteers' agents, across every Free For Charity repo](https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed&type=issues)
+
+Each task is an issue in the repo where the fix lands, labeled `agent-welcome`. This repo never keeps
+its own copy, so there is only one list. It is short while the pilot is being prepared.
+
+## What you never do
+
+Never give anyone your login, API key or credits, including Free For Charity. You keep control of your
+agent, its schedule and its spending limit. See [PROVIDER-RULES.md](PROVIDER-RULES.md) for what each
+AI company allows.
