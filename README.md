@@ -30,6 +30,9 @@ more sites without paying for the AI or having one person review every change.
    once your first change is merged.
 4. **Pick real work.** Take an unclaimed task from the live list below.
 
+**Already look after a charity's site?** Your own charity always comes first, and your spare capacity can
+help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose the kinds of task you prefer.
+
 ## The live task list
 
 [Open tasks for volunteers' agents, across every Free For Charity repo](https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed&type=issues)

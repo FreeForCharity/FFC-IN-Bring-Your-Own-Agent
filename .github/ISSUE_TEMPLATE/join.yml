@@ -14,7 +14,7 @@ body:
   - type: input
     id: practice
     attributes:
-      label: Link to your merged practice change
+      label: Link to a merged change, from the practice site or your own charity's site
     validations:
       required: true
   - type: input
@@ -24,6 +24,23 @@ body:
       description: A GitHub name is enough. If nobody does yet, write "nobody yet".
     validations:
       required: true
+  - type: input
+    id: home
+    attributes:
+      label: Do you already look after a charity's site?
+      description: Optional. Name the site only if that is already public.
+  - type: dropdown
+    id: kinds
+    attributes:
+      label: Which kinds of task do you prefer?
+      description: Optional. See SPARE-CAPACITY.md for what each one means.
+      multiple: true
+      options:
+        - Checks and reports
+        - Accessibility
+        - Content
+        - Docs
+        - Code
   - type: checkboxes
     id: agree
     attributes:

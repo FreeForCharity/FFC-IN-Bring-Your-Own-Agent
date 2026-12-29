@@ -8,6 +8,19 @@ body:
       description: What will be better for the charity, in one or two sentences.
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of work
+      description: Add the matching label, so people can find the work they prefer.
+      options:
+        - kind:check
+        - kind:accessibility
+        - kind:content
+        - kind:docs
+        - kind:code
+    validations:
+      required: true
   - type: textarea
     id: files
     attributes:
