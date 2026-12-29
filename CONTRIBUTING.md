@@ -11,6 +11,8 @@ You bring your own agent and your own account. You stay responsible for what it 
 3. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
    [that charity comes first](SPARE-CAPACITY.md).
 
+These steps are the start of Free For Charity's [contributor ladder](https://ffcadmin.org/contributor-ladder/), at the Contributor step.
+
 ## Each task
 
 1. Claim it, as [AGENTS.md](AGENTS.md#claiming) describes.
