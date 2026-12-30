@@ -5,6 +5,8 @@ Tyler's agent working and Clarke approving. Then swap, so each has done both par
 
 **Practice site:** [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
 It is a real website at makeacalendarinvite.org and it updates after a merge, so keep the change small.
+This is the no-access fork run-through. A separate [calendar feature-branch path](CONTRIBUTING.md#branch-path)
+is conditional on verified safeguards and individual access; this exercise does not verify those gates.
 
 **Practice task:** [issue 60](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues/60), a
 short quick-start for newcomers in the README. It changes no page that a visitor sees. If someone has claimed
@@ -36,7 +38,7 @@ it, pick another issue labeled `good first issue`.
 Read AGENTS.md and WORKING-WITHOUT-ACCESS.md in
 https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent and follow them.
 Your task is issue 60 in FreeForCharity/FFC-EX-makeacalendarinvite.org.
-Work in my own fork, even if I have write access and even though the issue says "same-repo".
+For this no-access run-through, work in my own permitted fork.
 Change README.md only. Before you open the pull request, show me the whole change and the results of
 the checks, and wait for my yes. Never approve, merge or deploy.
 ```
@@ -49,9 +51,9 @@ the checks, and wait for my yes. Never approve, merge or deploy.
 
 ## A worker with more access
 
-This is a true test of the steps, but not of every limit. If the worker already has write access, GitHub may
-start the checks without asking and won't stop them from merging. The first volunteer without access will
-show those two.
+This is a test of the fork steps, not of every limit. If the worker already has Write, GitHub may behave
+differently from a no-access volunteer. The same-repository calendar-training exception needs a separate
+non-maintainer permission test; an approver's own successful push or CI run is not proof.
 
 ## Afterwards
 

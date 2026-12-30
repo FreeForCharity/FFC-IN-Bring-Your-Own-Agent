@@ -1,7 +1,9 @@
 # Design: a volunteer group that leaves when a site goes live
 
 **Status: a proposal.** No group exists, nobody has been given access, and nothing here runs yet. The founder
-decides whether it does.
+decides whether it does. The proposal covers other sites that aren't live, not the separate conditional
+[calendar-training exception](../CONTRIBUTING.md#branch-path), whose safeguards and individual access
+are not yet verified.
 
 ## The idea
 

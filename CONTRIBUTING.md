@@ -16,11 +16,28 @@ These steps are the start of Free For Charity's [contributor ladder](https://ffc
 ## Each task
 
 1. Claim it, as [AGENTS.md](AGENTS.md#claiming) describes.
-2. Let your agent do the work [in your own fork](WORKING-WITHOUT-ACCESS.md).
+2. Let your agent do the work using the [approved branch path](#branch-path).
 3. Read the whole change yourself. Run the checks that the issue lists.
 4. Open one pull request in the repo where the task lives. Fill in the template.
 5. Answer the reviewer yourself. Don't leave your agent to argue.
 6. Review someone else's change in return. Your review helps, and an approver still makes the decision.
+
+## Branch path
+
+The only same-repository training exception is
+[Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
+A verified trainee may use a feature branch there **only after** an organization/repository owner or
+trusted maintainer has confirmed the trainee's identity and scoped Write access to that repository,
+mandatory independent human review and CI, default-branch protections, workflow/secret and deployment
+isolation, and a successful non-maintainer permission test. No automatic or organization-wide Write;
+no direct push to main, agent approval, merge or deployment. The safeguards and trainee access are
+not yet verified. Do not treat this exception or a green build as an access grant.
+
+If any gate is unverified or the trainee has no approved access, use a permitted
+[fork](WORKING-WITHOUT-ACCESS.md) for eligible public tasks or work locally with a mentor.
+Outside the exception, forks remain the no-access path for eligible public work. Existing home-charity
+permissions and rules are unchanged. A trusted independent maintainer controls review and merging;
+training merges also require verified deployment readiness.
 
 ## Who approves
 

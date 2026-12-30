@@ -49,11 +49,12 @@ Paste this into your agent:
 ```text
 Read AGENTS.md, WORKING-WITHOUT-ACCESS.md and RUN-THROUGH.md in
 https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent and follow them.
-Work under my GitHub name. Always work in my own fork, even where I have more access.
+Work under my GitHub name. Follow CONTRIBUTING.md's branch path: use my own fork unless
+I qualify for the verified, scoped calendar-training feature-branch exception.
 Never approve or merge anything. Show me the whole change before you open a pull request.
 ```
 
 An approver usually has wide access, and an agent signed in as you has the same access. So keep the agent's
-own permission questions switched on, and give it only the fork and the site it is working on.
+own permission questions switched on, and give it only the permitted fork or verified calendar feature-branch workspace it is working on.
 
 Then do the [run-through](RUN-THROUGH.md) once with the other approver.
