@@ -56,8 +56,10 @@ Signing in with `gh auth login` avoids that. Keep any token on your own computer
 | A preview web address | Most sites publish only after a merge. Run the site on your computer and add pictures to the pull request |
 | New comparison pictures for a site's visual tests | A maintainer makes them. Say in the pull request that you need them |
 
-If an issue says "same-repo branch" or "write access is granted separately", use your fork instead. Don't
-ask for access.
+If an issue mentions a same-repository branch or separately granted Write, follow the
+[branch path](CONTRIBUTING.md#branch-path). Only the calendar-training exception can use a same-repository
+feature branch after all gates and individual access are verified. Until then, this permitted-fork path
+or local practice with a mentor is the fallback; do not seek or assume broader access.
 
 ## Who may merge
 
