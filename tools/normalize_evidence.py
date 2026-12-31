@@ -149,6 +149,7 @@ def normalize_task(evidence, now):
         "checked_at": observed, "created_at": issue.get("created_at"),
         "labels": [label["name"] for label in labels],
         "assigned": bool(assignees), "linked_open_pr": evidence["linked_open_pr"],
+        "linked_prs_checked_at": evidence["linked_prs_checked_at"],
         "scope_verified": evidence["scope_verified"], "claim_scan_complete": True,
         "claim_events": events,
     }
