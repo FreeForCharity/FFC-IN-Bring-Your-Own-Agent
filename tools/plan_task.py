@@ -37,7 +37,8 @@ def outcome(status, reason, **extra):
 
 
 def valid_repo(repo):
-    return isinstance(repo, str) and bool(REPO.fullmatch(repo))
+    return (isinstance(repo, str) and bool(REPO.fullmatch(repo))
+            and repo.rsplit("/", 1)[1] not in (".", ".."))
 
 
 def active_claim(events, now, practice):
@@ -102,7 +103,8 @@ def task_reason(task, now):
     labels = {label.casefold() for label in labels}
     if "agent-welcome" not in labels or labels.intersection({"claimed", "blocked", "admin-only"}):
         return "not-available-by-label"
-    if task.get("assigned") is not False or task.get("linked_open_pr") is not False:
+    if (task.get("assigned") is not False or task.get("linked_open_pr") is not False
+            or not fresh(task.get("linked_prs_checked_at"), now, ISSUE_MAX_AGE)):
         return "assigned-or-pr-unknown-or-open"
     if task.get("scope_verified") is not True:
         return "scope-or-reviewer-not-verified"
@@ -181,7 +183,7 @@ def plan(snapshot, now):
         if reason:
             skipped.append(reason)
         else:
-            ranks = [i for i, kind in enumerate(preferences) if kind in task["labels"]]
+            ranks = [i for i, kind in enumerate(preferences) if kind in {label.casefold() for label in task["labels"]}]
             if preferences and not ranks and not allow_other:
                 skipped.append("outside-kind-preference")
             else:
@@ -223,7 +225,14 @@ def verify_claim(snapshot, now, repo, number, worker, agent, comment_id):
                 or winner["author"].casefold() != worker.casefold() or winner["agent"] != agent):
             return outcome("stop", "own-claim-not-winning")
         ready_at = timestamp(winner["at"]) + timedelta(minutes=1)
-        if now < ready_at or timestamp(task.get("checked_at")) < ready_at:
+        if now < ready_at:
+            return outcome("stop", "one-minute-reread-required")
+        reads = [task.get("checked_at"), task.get("linked_prs_checked_at"),
+                 snapshot.get("home_checked_at"), snapshot.get("review_checked_at")]
+        if repo.casefold() != PRACTICE:
+            site = task.get("site")
+            reads.append(site.get("checked_at") if isinstance(site, dict) else None)
+        if any(timestamp(read) < ready_at for read in reads):
             return outcome("stop", "one-minute-reread-required")
     except (TypeError, ValueError):
         return outcome("stop", "claim-evidence-invalid-or-ambiguous")
