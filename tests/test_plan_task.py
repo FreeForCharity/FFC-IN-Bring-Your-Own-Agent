@@ -1,7 +1,7 @@
 import copy
 import unittest
 from datetime import datetime, timezone
-from tools.plan_task import plan, active_claim
+from tools.plan_task import plan, active_claim, verify_claim
 
 NOW = datetime(2026, 12, 31, 4, 0, tzinfo=timezone.utc)
 STAMP = "2026-12-31T03:59:00Z"
@@ -129,6 +129,38 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(plan(s, NOW)["status"], "stop")
         s["allow_other_kinds"] = True
         self.assertEqual(plan(s, NOW)["number"], 60)
+
+    def claimed_snapshot(self):
+        a = task()
+        a["claim_events"] = [event(1, "claude-user", "Claude", at="2026-12-31T03:57:00Z"),
+                             event(2, "codex-user", "Codex", at="2026-12-31T03:57:01Z")]
+        a["labels"].append("claimed")
+        s = snapshot(a)
+        s["outside_live_claim_count"] = 1
+        return s
+
+    def test_claim_reread_winner_and_loser(self):
+        s = self.claimed_snapshot()
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["status"],
+                         "claim-verified")
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "codex-user", "Codex", 2)["status"],
+                         "stop")
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Codex", 1)["status"],
+                         "stop")
+
+    def test_claim_reread_requires_fresh_observation_after_wait(self):
+        s = self.claimed_snapshot()
+        s["tasks"][0]["checked_at"] = "2026-12-31T03:57:30Z"
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["reason"],
+                         "one-minute-reread-required")
+
+    def test_claim_reread_rechecks_global_gates_and_task(self):
+        s = self.claimed_snapshot()
+        s["home_status"] = "urgent"
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["status"], "stop")
+        s["home_status"] = "none"
+        s["tasks"][0]["linked_open_pr"] = True
+        self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["status"], "stop")
 
     def test_future_claim_timestamp_fail_closed(self):
         a = task()
