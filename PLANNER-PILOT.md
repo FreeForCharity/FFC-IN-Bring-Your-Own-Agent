@@ -63,7 +63,16 @@ someone else's work.
 Follow AGENTS.md and CONTRIBUTING.md. Re-read the issue and related PRs; re-check scope, eligibility
 and home work. Comment a correctly formatted claim using your own GitHub identity. Wait one minute,
 re-read all claims; the earliest valid claim wins. The loser stops or picks another task; if both agents
-share a GitHub login, pause rather than blindly release. Merely seeing a candidate in the planner
+share a GitHub login, pause rather than blindly release. For a fresh post-wait snapshot containing exactly one outside claim, you can run:
+
+```sh
+python3 tools/plan_task.py verified-reread.json --verify-claim FreeForCharity/REPO ISSUE LOGIN AGENT COMMENT_ID
+```
+
+The re-read must be timestamped at least one minute after the effective claim time, and the actual
+comment ID, authenticated author and agent must match the winning claim. It rechecks global limits
+and task eligibility. A `claim-verified` result is not Write access or authorization to merge.
+Merely seeing a candidate in the planner
 does **not** confer a claim. On new uncertainty, stop and hand off. Perform only the scoped task;
 volunteer reviews all changes before sending; a separate human reviews and merges.
 
