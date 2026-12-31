@@ -194,15 +194,68 @@ def plan(snapshot, now):
                    number=chosen["number"], skipped=skipped)
 
 
+def verify_claim(snapshot, now, repo, number, worker, agent, comment_id):
+    """Verify the post-claim re-read, not access or permission to write.
+
+    A trusted reader must refresh *all* facts after the one-minute wait.
+    No GitHub mutation is performed, including release on failure.
+    """
+    if (not isinstance(snapshot, dict) or not valid_repo(repo) or type(number) is not int
+            or number <= 0 or not isinstance(worker, str) or not worker.strip()
+            or not isinstance(agent, str) or not agent.strip()
+            or type(comment_id) is not int or comment_id <= 0):
+        return outcome("stop", "claim-verification-input-invalid")
+    if type(snapshot.get("outside_live_claim_count")) is not int or snapshot["outside_live_claim_count"] != 1:
+        return outcome("stop", "must-have-exactly-one-outside-claim")
+    tasks = snapshot.get("tasks")
+    if not isinstance(tasks, list):
+        return outcome("stop", "task-list-unknown")
+    matches = [task for task in tasks if isinstance(task, dict) and valid_repo(task.get("repo"))
+               and task["repo"].casefold() == repo.casefold() and task.get("number") == number]
+    if len(matches) != 1:
+        return outcome("stop", "claim-task-absent-or-ambiguous")
+    task = matches[0]
+    if task.get("claim_scan_complete") is not True:
+        return outcome("stop", "claim-history-incomplete")
+    try:
+        winner = active_claim(task.get("claim_events"), now, repo.casefold() == PRACTICE)
+        if (not winner or winner["id"] != comment_id
+                or winner["author"].casefold() != worker.casefold() or winner["agent"] != agent):
+            return outcome("stop", "own-claim-not-winning")
+        ready_at = timestamp(winner["at"]) + timedelta(minutes=1)
+        if now < ready_at or timestamp(task.get("checked_at")) < ready_at:
+            return outcome("stop", "one-minute-reread-required")
+    except (TypeError, ValueError):
+        return outcome("stop", "claim-evidence-invalid-or-ambiguous")
+    # Reuse normal eligibility / stop gates. The only differences are the one
+    # verified claim and its expected claimed label. No other label is ignored.
+    sanitized = dict(task, claim_events=[])
+    if isinstance(task.get("labels"), list):
+        sanitized["labels"] = [label for label in task["labels"]
+                               if not isinstance(label, str) or label.casefold() != "claimed"]
+    current = dict(snapshot, outside_live_claim_count=0, tasks=[sanitized])
+    gate = plan(current, now)
+    if gate["status"] != "candidate":
+        return outcome("stop", "post-claim-gate-failed", gate=gate)
+    return outcome("claim-verified", "winner-confirmed-not-write-access", repo=repo,
+                   number=number, comment_id=comment_id)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--now", help="Test-only clock override; ISO-8601 offset required")
+    parser.add_argument("--verify-claim", nargs=5, metavar=("REPO", "ISSUE", "LOGIN", "AGENT", "COMMENT_ID"),
+                        help="Verify one claim after the required fresh re-read")
     args = parser.parse_args()
     try:
         now = timestamp(args.now) if args.now else datetime.now(timezone.utc)
         data = json.loads(args.snapshot.read_text(encoding="utf-8"))
-        result = plan(data, now)
+        if args.verify_claim:
+            repo, issue, worker, agent, comment = args.verify_claim
+            result = verify_claim(data, now, repo, int(issue), worker, agent, int(comment))
+        else:
+            result = plan(data, now)
     except (OSError, ValueError, TypeError):
         result = outcome("stop", "unreadable-snapshot-or-clock")
     print(json.dumps(result, indent=2, sort_keys=True))
