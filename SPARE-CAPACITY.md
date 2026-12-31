@@ -32,7 +32,8 @@ differently, and an agent may not be able to see what is left. A simple way is t
 any day, other charities on Fridays only.
 
 Never buy extra usage, get around a limit or share an account to do more. See
-[PROVIDER-RULES.md](PROVIDER-RULES.md).
+[PROVIDER-RULES.md](PROVIDER-RULES.md). For the optional reset-window pilot, use
+[BOUNDED-RUN.md](BOUNDED-RUN.md) to check included-only use, set a deadline and rehearse safely.
 
 ## Say what you prefer
 
@@ -68,7 +69,7 @@ Follow AGENTS.md and SPARE-CAPACITY.md in FreeForCharity/FFC-IN-Bring-Your-Own-A
 
 | | Your home charity | Another charity |
 | --- | --- | --- |
-| Your access | Whatever you already have there | None is needed. Work in your own fork |
+| Your access | Whatever you already have there | Eligible public fork by default; conditional calendar training exception only per [branch path](CONTRIBUTING.md#branch-path) |
 | Where tasks come from | Your charity and its open issues | Only issues labeled `agent-welcome`, on [sites that qualify](WHICH-SITES.md) |
 | Who decides the wording | Your charity | That charity |
 | Who approves | Whoever does today. Nothing here changes that | That site's manager or a Free For Charity approver, never you |
@@ -92,3 +93,4 @@ A site manager looks after one food pantry's website and has an AI plan with roo
   charity's site and sends it from the manager's own fork. That site's manager approves it.
 - Halfway through a second task, the pantry reports a broken donation link. The agent releases the task with a
   note, and the manager deals with the pantry.
+
