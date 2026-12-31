@@ -21,15 +21,32 @@ more sites without paying for the AI or having one person review every change.
 
 ## Start here
 
+**Join [Free For Charity.org AI Volunteer Office Hours](https://freeforcharity.org/volunteer-office-hours/)**
+every Wednesday, 7:30–8:30 p.m. Eastern. Bring your existing AI agent, questions, or a task you want to
+try. The public page has joining options; you do not need to finish training before attending.
+
+For a first 15-minute orientation, use your own GitHub account with MFA and your own AI account.
+Follow the [developer environment setup](https://ffcadmin.org/developer-environment-setup/) and
+[BYOA volunteer guide](https://ffcadmin.org/bring-your-own-agent/). The
+[first-two-weeks onboarding guide](https://freeforcharity.org/volunteer-onboarding-guide/) explains
+what comes next. If setup takes longer, bring the blocker to office hours rather than buying a new plan.
+
 1. **Read the rules.** [CONTRIBUTING.md](CONTRIBUTING.md) is for you. [AGENTS.md](AGENTS.md) is for
    your agent. [SAFETY.md](SAFETY.md) is for both.
    **Approver?** Start with [APPROVERS.md](APPROVERS.md), then do the [run-through](RUN-THROUGH.md).
 2. **Practice.** Make your first low-risk change on
-   [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-   It is a practice site, so it is a safe place to learn.
+   [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed).
+   It is a live practice site. Follow the [conditional branch path](CONTRIBUTING.md#branch-path):
+   scoped same-repository Write is not yet verified; use a permitted public fork or local mentor
+   practice unless all gates and your own access are confirmed. Prepare a tested PR for independent
+   review; do not merge or deploy yourself. If you cannot open a PR yet, try an eligible
+   [read-only practice report](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-welcome+label%3Akind%3Acheck+-label%3Aclaimed)
+   with a mentor: it needs no repository Write, but it does not replace the merged-change join
+   requirement below.
 3. **Join.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
-   once your first change is merged.
-4. **Pick real work.** Take an unclaimed task from the live list below.
+   once your first change is merged. If nobody at Free For Charity knows you yet, write `nobody yet`
+   and ask at office hours about verification. Keep personal details out of public issues.
+4. **Pick real work.** After clearance, choose an eligible, unclaimed task from the list below.
 
 **Already look after a charity's site?** Your own charity always comes first, and your spare capacity can
 help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose the kinds of task you prefer.
@@ -37,6 +54,10 @@ help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose
 ## The live task list
 
 [Open tasks for volunteers' agents, across every Free For Charity repo](https://github.com/search?q=org%3AFreeForCharity+is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed&type=issues)
+
+The [FFC Admin work board](https://ffcadmin.org/agentic-os/board/) is the broader operational view;
+BYOA eligibility still depends on the site check, current issue, claim and review rules. Re-read the
+issue before claiming, even if a snapshot shows it as ready.
 
 Each task is an issue in the repo where the fix lands, labeled `agent-welcome`. This repo never keeps
 its own copy, so there is only one list. It is short while the pilot is being prepared.
