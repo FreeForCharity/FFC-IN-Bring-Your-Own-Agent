@@ -24,6 +24,7 @@
       ],
       "assigned": false,
       "linked_open_pr": false,
+      "linked_prs_checked_at": "2026-12-31T03:59:00Z",
       "scope_verified": true,
       "claim_scan_complete": true,
       "claim_events": [
@@ -49,6 +50,7 @@
       ],
       "assigned": false,
       "linked_open_pr": false,
+      "linked_prs_checked_at": "2026-12-31T03:59:00Z",
       "scope_verified": true,
       "claim_scan_complete": true,
       "claim_events": []
