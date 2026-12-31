@@ -135,7 +135,8 @@ establish the following facts. Missing or ambiguous facts stop the run or exclud
   `allow_other_kinds`: boolean. Sort by kind preference then oldest first, stable repo/issue tie-break.
 - `tasks`: candidate records with repo `FreeForCharity/name`, positive integer issue number,
   created time, open state, public visibility, checked time, labels, explicit no assignee,
-  explicit no linked open PR, and explicit review/scope verification. A label alone is insufficient.
+  explicit no linked open PR with its own `linked_prs_checked_at` timestamp,
+  and explicit review/scope verification. A label alone is insufficient.
   Include complete claim scan and normalized claim events. On non-practice repos, include all five
   site eligibility facts in `site` (matching WHICH-SITES.md, including primary public site check).
   Calendar practice is the sole live-site exception and does **not** grant Write.
@@ -164,7 +165,8 @@ share a GitHub login, pause rather than blindly release. For a fresh post-wait s
 python3 tools/plan_task.py verified-reread.json --verify-claim FreeForCharity/REPO ISSUE LOGIN AGENT COMMENT_ID
 ```
 
-The re-read must be timestamped at least one minute after the effective claim time, and the actual
+The issue, linked-PR search, home, review queue and (outside practice) site observations must each
+be timestamped at least one minute after the effective claim time. The actual
 comment ID, authenticated author and agent must match the winning claim. It rechecks global limits
 and task eligibility. A `claim-verified` result is not Write access or authorization to merge.
 Merely seeing a candidate in the planner
