@@ -24,6 +24,7 @@ def task(number, checked_at):
     return dict(repo=PRACTICE, number=number, public=True, state="open",
                 checked_at=checked_at, created_at="2026-12-29T03:00:00Z",
                 labels=["agent-welcome"], assigned=False, linked_open_pr=False,
+                linked_prs_checked_at=checked_at,
                 scope_verified=True, claim_scan_complete=True, claim_events=[])
 
 
@@ -96,7 +97,7 @@ def rehearse():
         second["home_checked_at"] = second["review_checked_at"] = SECOND_REREAD
         second["outside_live_claim_count"] = 1
         for item in second["tasks"]:
-            item["checked_at"] = SECOND_REREAD
+            item["checked_at"] = item["linked_prs_checked_at"] = SECOND_REREAD
         second["tasks"][1]["claim_events"] = [claim(1004, "demo-codex", "Codex", SECOND_CLAIM)]
         second_winner = run_cli(folder, "codex-second-verify", second, SECOND_REREAD,
                                 (PRACTICE, SECOND, "demo-codex", "Codex", 1004))
