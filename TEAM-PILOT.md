@@ -32,6 +32,12 @@ GitHub or that a real claim is safe.
 
 ## 2. Choose the account model before any writes
 
+This section describes the volunteer lane. An authorized FFC maintainer operating multiple
+AI sessions under one GitHub identity needs parallel worker slots, not extra read-only
+reviewers. See the separate experimental [maintainer swarm](MAINTAINER-SWARM.md)
+for the proposed agent-instance claim protocol. It does not change the volunteer rule
+or authorize live parallel claims before reviewed rules and access are confirmed.
+
 | Arrangement | Allowed pilot behavior |
 | --- | --- |
 | Two volunteers, distinct verified GitHub logins | Two simultaneous candidates; independent claims, one per person. Only after actual permissions and safety gates are verified. |
