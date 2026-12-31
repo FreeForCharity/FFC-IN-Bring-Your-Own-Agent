@@ -11,7 +11,7 @@ PRACTICE = "FreeForCharity/FFC-EX-makeacalendarinvite.org"
 def task(repo=PRACTICE, number=60):
     return dict(repo=repo, number=number, public=True, state="open", checked_at=STAMP,
                 created_at="2026-12-29T03:00:00Z", labels=["agent-welcome"], assigned=False,
-                linked_open_pr=False, scope_verified=True, claim_scan_complete=True, claim_events=[])
+                linked_open_pr=False, linked_prs_checked_at=STAMP, scope_verified=True, claim_scan_complete=True, claim_events=[])
 
 
 def snapshot(*tasks):
@@ -93,7 +93,7 @@ class PlannerTests(unittest.TestCase):
 
     def test_unknown_facts_fail_closed(self):
         for field in ["checked_at", "public", "labels", "assigned", "linked_open_pr",
-                      "scope_verified", "claim_scan_complete", "claim_events"]:
+                      "scope_verified", "claim_scan_complete", "claim_events", "linked_prs_checked_at"]:
             a = task()
             del a[field]
             self.assertEqual(plan(snapshot(a), NOW)["status"], "stop", field)
@@ -120,7 +120,7 @@ class PlannerTests(unittest.TestCase):
 
     def test_preferred_kind_before_age_and_fallback(self):
         a, b = task(), task(number=61)
-        b["labels"].append("kind:docs")
+        b["labels"].append("KIND:DOCS")
         s = snapshot(a, b)
         s["preferred_kinds"] = ["kind:docs"]
         s["allow_other_kinds"] = False
@@ -161,6 +161,37 @@ class PlannerTests(unittest.TestCase):
         s["home_status"] = "none"
         s["tasks"][0]["linked_open_pr"] = True
         self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["status"], "stop")
+
+    def test_invalid_repo_dot_segments_fail_closed(self):
+        for name in (".", ".."):
+            self.assertEqual(plan(snapshot(task("FreeForCharity/" + name)), NOW)["status"], "stop")
+
+    def test_stale_linked_pr_check_excludes_task(self):
+        a = task()
+        a["linked_prs_checked_at"] = "2026-12-31T03:54:59Z"
+        self.assertEqual(plan(snapshot(a), NOW)["status"], "stop")
+
+    def test_post_claim_requires_global_and_pr_reread(self):
+        for field in ("home_checked_at", "review_checked_at", "linked_prs_checked_at"):
+            s = self.claimed_snapshot()
+            target = s["tasks"][0] if field == "linked_prs_checked_at" else s
+            target[field] = "2026-12-31T03:57:30Z"
+            self.assertEqual(verify_claim(s, NOW, PRACTICE, 60, "claude-user", "Claude", 1)["reason"],
+                             "one-minute-reread-required", field)
+
+    def test_post_claim_requires_site_reread(self):
+        s = self.claimed_snapshot()
+        a = s["tasks"][0]
+        repo = "FreeForCharity/FFC-EX-staging.example"
+        a["repo"] = repo
+        a["site"] = dict(checked_at="2026-12-31T03:57:30Z", apex_and_www_not_github=True,
+                         cname_absent_or_staging=True, preview_not_forwarding=True,
+                         no_cutover_today=True, not_public_primary=True)
+        self.assertEqual(verify_claim(s, NOW, repo, 60, "claude-user", "Claude", 1)["reason"],
+                         "one-minute-reread-required")
+        a["site"]["checked_at"] = STAMP
+        self.assertEqual(verify_claim(s, NOW, repo, 60, "claude-user", "Claude", 1)["status"],
+                         "claim-verified")
 
     def test_future_claim_timestamp_fail_closed(self):
         a = task()
