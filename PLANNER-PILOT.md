@@ -147,6 +147,12 @@ Merely seeing a candidate in the planner
 does **not** confer a claim. On new uncertainty, stop and hand off. Perform only the scoped task;
 volunteer reviews all changes before sending; a separate human reviews and merges.
 
+## Team rehearsal
+
+Run `python3 tools/rehearse_team.py` for the deterministic independent-process collision and handoff
+exercise. Then follow [TEAM-PILOT.md](TEAM-PILOT.md) with actual Claude and Codex sessions. The local
+rehearsal uses role labels, not real models or accounts; same-login sessions must serialize work.
+
 ## Next implementation checks
 
 - Independently verify the live collector with an authorized volunteer's own GitHub connection.
