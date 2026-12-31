@@ -90,6 +90,43 @@ a connector returning `assignees: null` is not proof that the issue is unassigne
 freshness or use synthetic fixtures as live records. A successful collector fixture is not evidence
 that a particular volunteer account can connect.
 
+## Live read-only fallback when CLI is unavailable
+
+Use the volunteer's existing authorized GitHub connector if it supports raw public REST GET
+responses. No new login, token, permissions or network configuration needed. Do not bypass a
+connector restriction. For each vetted candidate `OWNER/REPO#N`, request only:
+
+| Evidence | GET path at `https://api.github.com` |
+| --- | --- |
+| Repo public and active | `/repos/OWNER/REPO` |
+| Actual current issue | `/repos/OWNER/REPO/issues/N` |
+| Complete claims | `/repos/OWNER/REPO/issues/N/comments?per_page=100&page=1` (and subsequent pages) |
+| Linked issue/PR events | `/repos/OWNER/REPO/issues/N/timeline?per_page=100&page=1` (and subsequent pages) |
+| Open PRs to check for links | `/repos/OWNER/REPO/pulls?state=open&per_page=100&page=1` (and subsequent pages) |
+
+Check the repository first; do not read issues from private/archived/disabled repositories.
+Read the issue before and after the comments/timeline/PR checks; compare state, labels,
+actual assignees, comment count and update time, discarding the snapshot if these changed.
+Reconcile all comment pages to the issue count, inspect relevant cross-references and PR
+links/body, checking the closing/reference state. A timeline event is not proof that a PR
+is open, and no text search alone proves no open linked PR. Stop if pages are incomplete,
+linkage is unclear, or the connected reader withholds fields. Cap the first pass at ten
+candidate refs; use actual observation times, not the time a later agent receives the packet.
+Fill the local evidence bundle with the minimal required fields; don't store full raw responses
+or publish them. Re-read relevant evidence immediately before claiming and after the wait.
+The person must still establish home work, outside claim/PR counts, review pause, scope/reviewer,
+site eligibility (except practice), timing, included-only capacity and role facts.
+
+Observed during the Dec 31, 2026 pilot preparation: the summary issue tool returned
+`assignees: null`, but the authorized raw GET response returned actual `assignees: []` for
+practice #60, #67, #68 and #69. Each was open with zero issue comments, had matching
+before/after issue metadata, and no open linked PR was identified in the read timeline
+and open-PR collection. The actual four minimal records normalized successfully with zero
+skipped; the planner correctly stopped because a live volunteer run/allowance and other
+human gates were not established. No claims, access changes or live model execution. This
+validates a concrete read-only connection and adapter route for this session only, not
+every volunteer's connection. No real raw records are included in the repo.
+
 ## Reuse the existing public work board
 
 The board serves a broader operational audience; BYOA discovery uses the canonical
