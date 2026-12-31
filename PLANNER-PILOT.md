@@ -90,6 +90,30 @@ a connector returning `assignees: null` is not proof that the issue is unassigne
 freshness or use synthetic fixtures as live records. A successful collector fixture is not evidence
 that a particular volunteer account can connect.
 
+## Reuse the existing public work board
+
+The board serves a broader operational audience; BYOA discovery uses the canonical
+`agent-welcome` search in README.md. To reconcile the two views without duplicating a queue,
+obtain the current public `agent-board.json` from the
+[existing snapshot branch](https://github.com/FreeForCharity/FFC-IN-ffcadmin.org/blob/agent-board-live/agent-board.json)
+using an authorized read-only connection, and save it locally. Save fresh discovery output from
+`collect_evidence.py discover` (or a trusted GitHub connector's equivalent canonical search)
+as `/tmp/byoa-discovery.json`. The latter has `candidate_refs`, `availability_verified: false`,
+and the actual UTC `discovered_at` observation timestamp.
+
+```sh
+python3 tools/reconcile_board.py /tmp/agent-board.json /tmp/byoa-discovery.json
+```
+
+The helper only returns the intersection of the fresh canonical search and matching board
+issue cards whose stage is `ready` and `forVolunteers` is true. It ignores PR cards and excludes
+missing, mismatched, ambiguous or non-ready records. As a proposed local preflight,
+it rejects a board snapshot older than 75 minutes (hourly refresh plus limited delay) or search
+evidence older than five minutes. It does not change the live board, authoritatively determine
+whether a task is available, prove site eligibility, or claim work. If it stops, use the original
+GitHub issues with complete freshly verified evidence, not a stale board or a hand-maintained
+replacement list. Never fabricate search freshness or put credentials into these local files.
+
 ## Snapshot fields (version 1)
 
 The snapshot is ephemeral, local, and contains no issue bodies, credentials, private roster, token
