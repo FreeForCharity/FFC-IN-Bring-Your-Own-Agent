@@ -55,11 +55,40 @@ the authenticated comment author. Use GitHub's actual created/updated timestamps
 including edits, and never the date written by the commenter. A malformed ambiguous claim or
 unknown eligible author hides the task for human adjudication.
 
-The adapter has no network client; a live facts collector still needs to read issue/repository and
-all comments, PR links, home/queue status, and verified site/role facts through an approved connector
-or the volunteer's existing authentication. For example a connector returning `assignees: null`
-is not proof that the issue is unassigned; collect trustworthy explicit evidence or stop. Do not
-fabricate freshness or use the synthetic fixture as a live record.
+## Optional read-only GitHub collector
+
+With the volunteer's own existing GitHub CLI authentication (no new login, credentials or scopes),
+the collector can read canonical issue references and current issue/repository/comment evidence.
+It only invokes a fixed allowlist of GET endpoints on github.com and never prints raw API response
+bodies or CLI errors. Use the existing GitHub search or the [public work board](https://ffcadmin.org/agentic-os/board/)
+to select candidate references; search results are not proof of availability.
+
+```sh
+python3 tools/collect_evidence.py discover --limit 5
+cp tests/fixtures/collector-manifest.example.json /tmp/byoa-manifest.json
+# Review and fill /tmp/byoa-manifest.json with fresh, independently verified facts.
+python3 tools/collect_evidence.py collect /tmp/byoa-manifest.json > /tmp/byoa-snapshot.json
+python3 tools/plan_task.py /tmp/byoa-snapshot.json
+```
+
+The example intentionally has unknown fields and must stop until they are verified. Select at most
+ten existing issues; it is an ephemeral shortlist, not another backlog. Manifest `facts` uses the
+global snapshot fields below. Each entry in `tasks` names the repo/issue, and supplies:
+scope verification and `scope_checked_at`, independent linked PR evidence and
+`linked_prs_checked_at`, verified author eligibility plus `eligible_checked_at` for non-practice
+claims, and site facts. Do not set false merely because a source cannot be read. These manual
+checks remain necessary; the collector does not infer them from GitHub labels or issue text.
+
+The collector checks repo visibility before reading an issue, reads issue metadata before and
+after paginated comments, reconciles comment count, rejects a changing snapshot and applies the
+normalizer. It caps the shortlist at ten, preflights comment count (maximum 1,000), rejects more
+than ten returned pages, and has a 30-second timeout per CLI call. It is not an atomic lock: use the
+claim/re-read protocol after collecting. On auth/network failure it stops, not retries or changes
+authentication. GitHub CLI 2.46 concatenated pagination arrays are supported without newer flags.
+The networkless normalizer remains useful if a connected GitHub tool provides equivalent records;
+a connector returning `assignees: null` is not proof that the issue is unassigned. Do not fabricate
+freshness or use synthetic fixtures as live records. A successful collector fixture is not evidence
+that a particular volunteer account can connect.
 
 ## Snapshot fields (version 1)
 
@@ -120,9 +149,9 @@ volunteer reviews all changes before sending; a separate human reviews and merge
 
 ## Next implementation checks
 
-- Build a read-only GitHub facts adapter using the volunteer's own authorized connection, with
-  complete pagination, claim normalization, PR-link checks, verified site evidence and no logged
-  credentials. Do not guess false for an unavailable endpoint.
+- Independently verify the live collector with an authorized volunteer's own GitHub connection.
+  Review the manual PR-link, site and role evidence inputs before a real claim; do not guess false
+  for an unavailable endpoint.
 - Connect the approved task view and run template to this same protocol; do not create a second queue.
 - Exercise distinct Claude/Codex identities on a controlled fixture and then an approved pilot task.
   Verify claim collision, release/expiry, review gate, stop switch and evidence handoff. Do not
