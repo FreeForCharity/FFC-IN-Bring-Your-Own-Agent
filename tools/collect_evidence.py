@@ -101,7 +101,7 @@ def canonical_repo(repo):
     return "FreeForCharity/" + repo.split("/", 1)[1]
 
 
-def discover(read=gh_read, limit=MAX_TASKS):
+def discover(read=gh_read, limit=MAX_TASKS, clock=lambda: datetime.now(timezone.utc)):
     """Canonical GitHub search; references only, never assume eligibility."""
     if type(limit) is not int or not 1 <= limit <= MAX_TASKS:
         raise ReadError("invalid-discovery-limit")
@@ -134,7 +134,7 @@ def discover(read=gh_read, limit=MAX_TASKS):
         refs.append({"repo": repo, "number": number})
     if len(refs) > limit:
         raise ReadError("search-limit-exceeded")
-    return {"candidate_refs": refs, "availability_verified": False}
+    return {"candidate_refs": refs, "availability_verified": False, "discovered_at": clock().isoformat()}
 
 
 def issue_signature(record):
