@@ -16,8 +16,9 @@ except ImportError:
     from plan_task import fresh, timestamp, valid_repo, ISSUE_MAX_AGE
 
 SLOT = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
-CLAIM = re.compile(r"SWARM-CLAIM: ([a-z0-9][a-z0-9-]{0,39}) ([a-z0-9][a-z0-9-]{0,39})")
-RELEASE = re.compile(r"SWARM-RELEASE: ([a-z0-9][a-z0-9-]{0,39}) ([a-z0-9][a-z0-9-]{0,39}) ([1-9][0-9]*)")
+CLAIM = re.compile(r"CLAIM: ([a-z0-9][a-z0-9-]{0,39}) (agent/[^ ]+) ([^ ]+)")
+RELEASE = re.compile(r"RELEASE: ([a-z0-9][a-z0-9-]{0,39}) ([1-9][0-9]*) (.+)")
+HEARTBEAT = re.compile(r"(CONTINUE|STUCK): ([a-z0-9][a-z0-9-]{0,39}) ([1-9][0-9]*)")
 LEASE = timedelta(hours=48)
 
 
@@ -35,8 +36,19 @@ def valid_slot(value):
     return isinstance(value, str) and SLOT.fullmatch(value) is not None
 
 
+def utc_body(value):
+    """The textual timestamp is syntax only; server metadata orders claims."""
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.utcoffset() != timedelta(0):
+        raise ValueError("body-time-not-utc")
+
+
 def read_claims(task, login, now):
-    """Parse actual REST comments. Legacy claims block this separate lane."""
+    """Read FFC actor/branch claim syntax from complete actual REST comments.
+
+    The approved pilot branch convention encodes the unique run; other
+    claim formats, edited comments, or ambiguous ownership fail closed.
+    """
     if task.get("comments_complete") is not True or type(task.get("comment_count")) is not int:
         raise ValueError("comments-incomplete")
     comments = task.get("comments")
@@ -48,32 +60,54 @@ def read_claims(task, login, now):
         if type(cid) is not int or cid <= 0 or cid in seen or not isinstance(c.get("body"), str):
             raise ValueError("comment-invalid")
         seen.add(cid)
-        body = c["body"].strip().splitlines()[0].strip() if c["body"].strip() else ""
-        if re.match(r"^(CLAIM|RELEASE)\b", body, re.I):
-            raise ValueError("legacy-claim-history-needs-operator")
-        if not body.upper().startswith("SWARM-"):
+        lines = c["body"].strip().splitlines()
+        body = lines[0].strip() if lines else ""
+        if not re.match(r"^(CLAIM|RELEASE|CONTINUE|STUCK|SWARM-CLAIM|SWARM-RELEASE)\b", body, re.I):
             continue
-        claim, release = CLAIM.fullmatch(body), RELEASE.fullmatch(body)
-        if not claim and not release:
-            raise ValueError("invalid-swarm-event")
+        claim, release, heartbeat = CLAIM.fullmatch(body), RELEASE.fullmatch(body), HEARTBEAT.fullmatch(body)
+        if not (claim or release or heartbeat):
+            raise ValueError("legacy-or-invalid-claim-needs-operator")
         if not isinstance(c.get("user"), dict) or c["user"].get("login", "").casefold() != login.casefold():
             raise ValueError("unexpected-swarm-principal")
         created, updated = timestamp(c.get("created_at")), timestamp(c.get("updated_at"))
-        if created > updated or updated > now:
-            raise ValueError("invalid-swarm-time")
-        groups = (claim or release).groups()
-        events.append((updated, cid, groups[0], groups[1], int(groups[2]) if release else None))
-    active = {}
-    for at, cid, slot, run, target in sorted(events):
-        if target is None:
-            active[cid] = (at, cid, slot, run)
+        if created != updated or created > now:
+            raise ValueError("edited-or-invalid-claim-time")
+        if claim:
+            slot, planned, stated = claim.groups()
+            prefix = f"agent/{slot}/issue-{task['number']}-"
+            if not planned.startswith(prefix) or not valid_slot(planned[len(prefix):]):
+                raise ValueError("branch-outside-pilot-convention")
+            utc_body(stated)
+            events.append((created, cid, "claim", slot, planned[len(prefix):], None))
+        elif release:
+            slot, target, reason = release.groups()
+            if reason != "lost the claim":
+                utc_body(reason)
+                # A normal release needs a complete handoff, not just a timestamp.
+                if not all(any(line.startswith(label) and line[len(label):].strip()
+                               for line in lines[1:]) for label in ("Tried:", "Failed:", "Next:")):
+                    raise ValueError("release-handoff-incomplete")
+            events.append((created, cid, "release", slot, None, int(target)))
         else:
-            # A release is valid only for exactly its own earlier claim.
+            _, slot, target = heartbeat.groups()
+            events.append((created, cid, "heartbeat", slot, None, int(target)))
+    active = {}
+    for at, cid, kind, slot, run, target in sorted(events):
+        if kind == "claim":
+            active[cid] = ((at, cid, slot, run), at)
+        else:
             existing = active.get(target)
-            if not existing or existing[2:] != (slot, run):
-                raise ValueError("release-target-mismatch")
-            del active[target]
-    return sorted(event for event in active.values() if now - event[0] < LEASE or task.get("open_pr") is True)
+            if not existing or existing[0][2] != slot:
+                raise ValueError("event-target-mismatch")
+            if kind == "release":
+                del active[target]
+            elif at - existing[1] >= LEASE:
+                raise ValueError("expired-claim-cannot-continue")
+            else:
+                active[target] = (existing[0], at)
+    # FFC maintainer arbitration: lowest real comment ID among live claims.
+    return sorted((event for event, last in active.values()
+                   if now - last < LEASE or task.get("open_pr") is True), key=lambda e:e[1])
 
 
 def plan(snapshot, now, slot, run, verify=None):
@@ -124,6 +158,10 @@ def plan(snapshot, now, slot, run, verify=None):
             labels = task.get("labels")
             if not isinstance(labels, list) or any(not isinstance(x, str) for x in labels):
                 return stop("task-labels-unverified")
+            folded_labels = {label.casefold() for label in labels}
+            owners = {label[6:] for label in folded_labels if label.startswith("agent:")}
+            if len(owners) > 1:
+                return stop("ambiguous-owner-label")
             if task.get("open_pr"):
                 owner = task.get("pr_owner")
                 if not isinstance(owner, dict) or owner.get("login", "").casefold() != login.casefold():
@@ -149,7 +187,8 @@ def plan(snapshot, now, slot, run, verify=None):
                     return stop("slot-has-multiple-issues")
                 busy[s] = k
             if (task["state"] == "open" and not events and not task["open_pr"] and not task["assigned"]
-                    and not set(map(str.casefold, labels)).intersection({"blocked", "admin-only", "claimed"})):
+                    and not folded_labels.intersection({"blocked", "admin-only", "claimed", "needs:clarke"})
+                    and (not owners or owners <= {"any", slot})):
                 created = timestamp(task.get("created_at"))
                 if created > now:
                     return stop("invalid-issue-time")
@@ -167,14 +206,14 @@ def plan(snapshot, now, slot, run, verify=None):
                 if now < recheck or any(timestamp(t) < recheck for t in (snapshot["checked_at"], task["checked_at"], task["pr_checked_at"])):
                     return stop("one-minute-reread-required")
                 return stop("release-own-losing-claim-first", claim_id=event[1],
-                            release=f"SWARM-RELEASE: {slot} {run} {event[1]}")
+                            release=f"RELEASE: {slot} {event[1]} lost the claim")
             if not verify:
                 return stop("slot-already-has-claim")
             if (k != (verify[0].casefold(), verify[1]) or event[1] != verify[2]):
                 return stop("claim-verification-mismatch")
             task = next(t for t in tasks if key(t) == k)
             if (task["state"] != "open" or task["open_pr"] or task["assigned"]
-                    or set(map(str.casefold, task["labels"])).intersection({"blocked", "admin-only"})):
+                    or set(map(str.casefold, task["labels"])).intersection({"blocked", "admin-only", "needs:clarke"})):
                 return stop("post-claim-task-no-longer-eligible")
             recheck = event[0] + timedelta(minutes=1)
             if now < recheck or any(timestamp(t) < recheck for t in (snapshot["checked_at"],
@@ -192,13 +231,13 @@ def plan(snapshot, now, slot, run, verify=None):
             return stop("no-eligible-task")
         _, k, task = min(candidates, key=lambda t: (t[0], t[1]))
         return {"status": "candidate", "may_write": False, "repo": task["repo"], "number": k[1],
-                "claim": f"SWARM-CLAIM: {slot} {run}", "branch": branch(slot, run, k[1])}
+                "claim": f"CLAIM: {slot} {branch(slot, run, k[1])} {now.isoformat()}", "branch": branch(slot, run, k[1])}
     except (ValueError, TypeError, KeyError, AttributeError):
         return stop("malformed-or-ambiguous-evidence")
 
 
 def branch(slot, run, number):
-    return f"swarm/{slot}/{run}/issue-{number}"
+    return f"agent/{slot}/issue-{number}-{run}"
 
 
 def main():
