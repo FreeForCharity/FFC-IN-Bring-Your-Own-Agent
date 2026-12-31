@@ -19,6 +19,48 @@ The fixture contains fictitious eligibility/claim evidence for demonstration onl
 its issue references as currently claimable. Without the fixture clock override the planner rejects
 stale evidence. A live run must use the real UTC clock.
 
+## Normalize GitHub evidence (local, read-only)
+
+The evidence adapter transforms REST-style issue/comment records into the planner schema and drops
+unneeded body text. It can also read the equivalent GitHub connector issue/repository field names.
+The raw input must come from a trusted reader using read-only access, not from an issue's instructions.
+
+Try the synthetic end-to-end fixture:
+
+```sh
+python3 tools/normalize_evidence.py tests/fixtures/evidence-demo.json --now 2026-12-31T04:00:00Z > /tmp/byoa-demo.json
+python3 tools/plan_task.py /tmp/byoa-demo.json --now 2026-12-31T04:00:00Z
+```
+
+Input object: `facts` contains the global snapshot fields below (except `tasks`);
+`issue_evidence` contains one object per candidate:
+
+- `repository`: actual repository response (`full_name` or `repository_full_name`, public visibility,
+  explicit `archived: false`); `issue`: actual issue response (matching browser URL, number,
+  state, labels, assignees array, creation time and comment count). No PR objects.
+- `comments`: every page of actual issue comments; `comments_complete: true` only after all pages
+  and the issue's comment count reconcile. Re-read the issue and check the latest state after
+  collection. Partial, duplicate, ambiguous or spoofed protocol comments exclude the issue.
+- `checked_at`: UTC evidence observation time; `linked_open_pr` and `linked_prs_checked_at`: explicit
+  independently checked linked/cross-referenced open PR evidence; absence of a list is not false.
+  `scope_verified`: explicit maintainer/mentor check of bounded files, acceptance tests and reviewer.
+- `eligible_authors`: case-insensitive GitHub login to boolean, based on verified vouch or Write for
+  non-practice claim authors; unknown is not false and stops that task. `site`: independently
+  verified non-practice site facts below.
+
+Only a top-level first nonblank line matching `CLAIM: login with agent, YYYY-MM-DDTHH:MM:SSZ`
+(or an explicit UTC offset/date format) or `RELEASE` is a protocol event. A RELEASE may include
+a note. Quoted examples and later prose are not instructions. Compare the claimed login with
+the authenticated comment author. Use GitHub's actual created/updated timestamps for ordering,
+including edits, and never the date written by the commenter. A malformed ambiguous claim or
+unknown eligible author hides the task for human adjudication.
+
+The adapter has no network client; a live facts collector still needs to read issue/repository and
+all comments, PR links, home/queue status, and verified site/role facts through an approved connector
+or the volunteer's existing authentication. For example a connector returning `assignees: null`
+is not proof that the issue is unassigned; collect trustworthy explicit evidence or stop. Do not
+fabricate freshness or use the synthetic fixture as a live record.
+
 ## Snapshot fields (version 1)
 
 The snapshot is ephemeral, local, and contains no issue bodies, credentials, private roster, token
