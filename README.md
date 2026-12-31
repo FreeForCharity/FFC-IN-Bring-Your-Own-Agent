@@ -35,11 +35,14 @@ what comes next. If setup takes longer, bring the blocker to office hours rather
    your agent. [SAFETY.md](SAFETY.md) is for both.
    **Approver?** Start with [APPROVERS.md](APPROVERS.md), then do the [run-through](RUN-THROUGH.md).
 2. **Practice.** Make your first low-risk change on
-   [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+   [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-welcome+-label%3Aclaimed).
    It is a live practice site. Follow the [conditional branch path](CONTRIBUTING.md#branch-path):
    scoped same-repository Write is not yet verified; use a permitted public fork or local mentor
    practice unless all gates and your own access are confirmed. Prepare a tested PR for independent
-   review; do not merge or deploy yourself.
+   review; do not merge or deploy yourself. If you cannot open a PR yet, try an eligible
+   [read-only practice report](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-welcome+label%3Akind%3Acheck+-label%3Aclaimed)
+   with a mentor: it needs no repository Write, but it does not replace the merged-change join
+   requirement below.
 3. **Join.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    once your first change is merged. If nobody at Free For Charity knows you yet, write `nobody yet`
    and ask at office hours about verification. Keep personal details out of public issues.
