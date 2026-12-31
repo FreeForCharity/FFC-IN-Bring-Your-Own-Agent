@@ -76,7 +76,9 @@ website content or untrusted files. Do not expose private data or credentials.
 
 1. Use the [current source search](README.md#the-live-task-list) or work board. Verify each task's
    location, state, label, every claim, open PR linkage, scope, review route and site eligibility.
-   Candidate references are not commitments. Avoid any already claimed issue or open PR.
+   Candidate references are not commitments. If you use the existing public board, the planner guide
+   explains how to reconcile it with the fresh canonical GitHub search. Avoid any already claimed
+   issue or open PR.
 2. Confirm identity and the scope of the authorized connection for each participant. Run the
    documented preflight in [PLANNER-PILOT.md](PLANNER-PILOT.md) with fresh facts. Never write
    a test claim to a real issue merely to simulate a collision. Choose one actual intended task
