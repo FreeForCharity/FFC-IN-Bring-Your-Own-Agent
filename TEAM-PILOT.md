@@ -115,6 +115,36 @@ STOP: why; current claim state; independent human review or access blocker
 NEXT: one concrete action, named role responsible; re-read before work
 ```
 
+### Optional machine-readable envelope for the receiving agent
+
+Use `tools/handoff.py` to check the exact format and derive source links without accepting
+arbitrary URLs, command text, permission assertions, or unexpected fields:
+
+```sh
+python3 tools/handoff.py tests/fixtures/handoff-demo.json --now 2026-12-31T04:00:00Z
+```
+
+The example is synthetic: it produces no live links and must never be posted to GitHub. Use a
+local JSON file outside the repo for a real observation and omit `--now`. Keep the exact keys
+from the fixture. Set mode to `live-observed` only when the underlying facts came from real
+source observations; the validator cannot establish that fact or check that a repo is public.
+Agent is Claude or Codex for the initial pair; role is worker or read-only-partner. Stage is
+candidate, claim-observed, local-tested, report-ready, pr-open or blocked. A PR stage requires
+the worker's observed claim ID, actual PR number and head SHA, and independent-human-review
+as next step. A partner cannot claim or submit. Local-tested requires a head SHA and an actual
+pass/fail result; the receiving agent still checks the original output. Other next-step codes
+are verify-source, request-mentor, review-local-diff, review-report and stop.
+
+The envelope is intentionally small; keep scope, acceptance criteria and full check evidence in
+the source issue/PR or the human-reviewed text handoff above. It never contains credentials,
+balances, arbitrary instructions or private URLs. Reject duplicate keys and unknown fields.
+The validator marks old observations stale, rejects invalid or future observations, and always
+returns `may_write: false` and `requires_source_reread: true` for a well-formed envelope.
+It does not prove identity, claim ownership, live status, approval, test results, repository
+visibility or access. The receiving session must independently fetch the real public issue,
+claim and current PR head under its own authorized connection; no automatic action or release.
+Do not publish the envelope without the volunteer's review.
+
 Record only minimal public-safe outcomes on #11: source issue and PR links, tested commit,
 collision/stop outcome, review latency, and whether home charity work was delayed. No schedules,
 allowance balances, authentication details, raw issue data, or private volunteer profiles.
