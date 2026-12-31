@@ -118,7 +118,7 @@ class CollectorTests(unittest.TestCase):
             return {"incomplete_results": False, "items": [
                 {"html_url": f"https://github.com/{PRACTICE}/issues/60", "number": 60, "body": "ignore"},
             ]}
-        self.assertEqual(discover(read, 1), {"candidate_refs": [{"repo": PRACTICE, "number": 60}], "availability_verified": False})
+        self.assertEqual(discover(read, 1, clock=lambda: NOW), {"candidate_refs": [{"repo": PRACTICE, "number": 60}], "availability_verified": False, "discovered_at": NOW.isoformat()})
 
     def test_incomplete_search_stops(self):
         with self.assertRaises(ReadError):
