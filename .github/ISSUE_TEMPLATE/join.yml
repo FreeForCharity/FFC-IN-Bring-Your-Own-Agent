@@ -15,7 +15,7 @@ body:
     id: practice
     attributes:
       label: Link to your finished practice task
-      description: A merged change, or the report you posted on a practice task and we accepted. Work on your own charity's site counts too.
+      description: A merged change, or the report you posted on a practice task and an approver accepted there. Work on your own charity's site counts too.
     validations:
       required: true
   - type: input

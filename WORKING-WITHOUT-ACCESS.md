@@ -47,6 +47,10 @@ yet, so correct it when you find something different.
 **Doing a step by hand:** post the claim as a comment on the issue. For the pull request, open your fork on
 GitHub and press **Contribute**, then **Open pull request**.
 
+**Only have a phone?** Pick a read-only practice task, which needs no fork. For a change, GitHub says its
+[phone app](https://github.com/mobile) [can make a fork](https://github.blog/changelog/2024-12-11-now-you-can-fork-public-repositories-on-github-mobile/).
+Nobody here has tested that yet. If it doesn't work, make the fork on a computer.
+
 **Tokens:** GitHub's newer "fine-grained" tokens
 [can't be used for public repos where you aren't a member](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
 Signing in with `gh auth login` avoids that. Keep any token on your own computer and never paste it anywhere.

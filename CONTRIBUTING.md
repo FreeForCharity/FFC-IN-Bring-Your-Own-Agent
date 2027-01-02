@@ -10,7 +10,8 @@ You bring your own agent and your own account. You stay responsible for what it 
    Wednesday office hours. GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you
    open it: a 404 page means you are signed out or in another account. Joining alone doesn't let you change a site.
 2. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
-   Finish one task: get a small change merged, or post a report that we accept.
+   Finish one task: get a small change merged, or post a report on the task that an
+   [approver](#who-approves) accepts there.
 3. **Ask for real tasks** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    that says who at Free For Charity knows you.
 4. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
@@ -49,7 +50,7 @@ training merges also require verified deployment readiness.
 | Kind of change | Approver |
 | --- | --- |
 | Words and pictures on one charity's site | That charity's own site manager, or a Free For Charity approver |
-| Everything else open to volunteers | A Free For Charity approver |
+| Everything else open to volunteers, and practice reports | A Free For Charity approver |
 
 The Free For Charity approvers right now are Clarke Moyer (`clarkemoyer`), founder, and Tyler Carlotto
 (`Tyler-Carlotto`), secretary. Nobody approves their own work. [APPROVERS.md](APPROVERS.md) describes the role.
