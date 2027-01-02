@@ -1,6 +1,9 @@
 # Working on a charity's site without access to it
 
-You don't need write access to a charity's repo. Your agent works in a **fork**, which is your own copy, and
+First [join our GitHub organization](CONTRIBUTING.md#your-path), as everyone who works on our sites does. We give
+access by group, and GitHub only lets members into a group.
+
+Until you are in a group for a site, you can still help with it. Your agent works in a **fork**, which is your own copy, and
 sends the change back as a pull request. Every public Free For Charity repo allowed forks when this was
 checked on December 29, 2026.
 

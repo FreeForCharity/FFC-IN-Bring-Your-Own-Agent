@@ -47,7 +47,8 @@ that is still open then.
 
 ## How the work gets done without access
 
-Your agent works in your own copy of a site's repo and sends the change back. A person at Free For Charity
+Everyone [joins our GitHub organization](CONTRIBUTING.md#your-path) first, because we give access by group. Until you
+are in a group for a site, your agent works in your own copy of a site's repo and sends the change back. A person at Free For Charity
 reads it and merges it. [WORKING-WITHOUT-ACCESS.md](WORKING-WITHOUT-ACCESS.md) has the four steps, what each
 kind of agent can do, and what doesn't work from a copy. The conditional calendar-training exception is
 explained in [CONTRIBUTING.md](CONTRIBUTING.md#branch-path); it is not a grant of Write access.

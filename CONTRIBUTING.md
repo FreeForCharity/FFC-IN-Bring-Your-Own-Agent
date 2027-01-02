@@ -4,11 +4,15 @@ You bring your own agent and your own account. You stay responsible for what it 
 
 ## Your path
 
-1. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
+1. **Join our GitHub organization.** Everyone who works on our sites does, because we give access by group and
+   GitHub only lets members into a group. Text your GitHub username to Clarke at (520) 222-8104, or ask at
+   Wednesday office hours. GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you
+   open it: a 404 page means you are signed out or in another account. Joining alone doesn't let you change a site.
+2. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
    Get one small change merged.
-2. **Join** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
+3. **Ask for real tasks** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    that says who at Free For Charity knows you.
-3. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
+4. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
    [that charity comes first](SPARE-CAPACITY.md).
 
 These steps are the start of Free For Charity's [contributor ladder](https://ffcadmin.org/contributor-ladder/), at the Contributor step.
@@ -33,7 +37,7 @@ isolation, and a successful non-maintainer permission test. No automatic or orga
 no direct push to main, agent approval, merge or deployment. The safeguards and trainee access are
 not yet verified. Do not treat this exception or a green build as an access grant.
 
-If any gate is unverified or the trainee has no approved access, use a permitted
+If any gate is unverified or the trainee isn't in a group with access, use a permitted
 [fork](WORKING-WITHOUT-ACCESS.md) for eligible public tasks or work locally with a mentor.
 Outside the exception, forks remain the no-access path for eligible public work. Existing home-charity
 permissions and rules are unchanged. A trusted independent maintainer controls review and merging;

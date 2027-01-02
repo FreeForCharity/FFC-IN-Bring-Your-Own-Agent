@@ -14,6 +14,7 @@ it, pick another issue labeled `good first issue`.
 
 ## Before you start
 
+- [ ] The worker has [joined our GitHub organization](CONTRIBUTING.md#your-path).
 - [ ] The worker's agent runs on their own computer, and `gh auth status` shows the worker's own GitHub name.
 - [ ] The worker has Node 24 or newer and pnpm, which this site needs for its checks.
 - [ ] The approver is signed in to GitHub as themselves.
