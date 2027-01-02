@@ -10,7 +10,7 @@ You bring your own agent and your own account. You stay responsible for what it 
    Wednesday office hours. GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you
    open it: a 404 page means you are signed out or in another account. Joining alone doesn't let you change a site.
 2. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
-   Get one small change merged.
+   Finish one task: get a small change merged, or post a report that we accept.
 3. **Ask for real tasks** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    that says who at Free For Charity knows you.
 4. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,

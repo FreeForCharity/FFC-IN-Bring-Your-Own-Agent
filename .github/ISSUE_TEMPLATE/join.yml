@@ -1,5 +1,5 @@
 name: Join with your own agent
-description: Ask to be cleared for real charity tasks after your first practice change.
+description: Ask to be cleared for real charity tasks after your first practice task.
 body:
   - type: markdown
     attributes:
@@ -14,7 +14,8 @@ body:
   - type: input
     id: practice
     attributes:
-      label: Link to a merged change, from the practice site or your own charity's site
+      label: Link to your finished practice task
+      description: A merged change, or the report you posted on a practice task and we accepted. Work on your own charity's site counts too.
     validations:
       required: true
   - type: input
