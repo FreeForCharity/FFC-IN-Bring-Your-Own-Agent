@@ -22,9 +22,12 @@ means nothing against it was found. None of the terms read bar volunteering for 
 
 - **Antigravity:** Google may use what you type and make to improve its products, and its staff may read it,
   unless you change that in settings. Google's [general terms](https://policies.google.com/terms) apply too.
-- **Grok:** its maker is now called SpaceX Super Intelligence, and its old x.ai addresses forward to the new site.
-  Its [brand rules](https://spacexsi.com/legal/brand-guidelines) ask you to show "Written with Grok" or "Created
-  with Grok" wherever text or pictures it made are published. You can turn off training on your chats.
+- **Grok:** you can use it for every kind of task. If it wrote text or made pictures that visitors see, show
+  "Written with Grok" or "Created with Grok" where people can easily read it on that page, or have another
+  assistant make that part. Its [brand rules](https://spacexsi.com/legal/brand-guidelines) accept either phrase,
+  for text and for pictures. They don't mention code, so as we read them, code needs no label on the page. Name
+  Grok in the pull request, as you do with any agent. You can turn off training on your chats. Its maker is now
+  called SpaceX Super Intelligence, and its old x.ai addresses forward to the new site.
 - **Meta Muse:** you own what you make, and Meta may use it to improve its AI unless you turn that off.
 
 The Muse row comes from the US version of its terms, effective December 22, 2026 and read January 1, 2027.

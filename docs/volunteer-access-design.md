@@ -1,7 +1,12 @@
 # Design: a volunteer group that leaves when a site goes live
 
-**Status: a proposal.** No group exists, nobody has been given access, and nothing here runs yet. The founder
-decides whether it does. The proposal covers other sites that aren't live, not the separate conditional
+**Status: chosen in outline, not set up.** On January 2, 2027 the founder decided that new volunteers will start in a
+new group for sites that are still at a GitHub Pages address and aren't live. No group exists, nobody has been given
+access, and nothing here runs yet. The plan for setting it up, and the access it gives, is in
+[issue 2190](https://github.com/FreeForCharity/FFC-Cloudflare-Automation/issues/2190), which still needs approval.
+Where this page differs from that plan once it is approved, the plan wins.
+
+This page covers other sites that aren't live, not the separate conditional
 [calendar-training exception](../CONTRIBUTING.md#branch-path), whose safeguards and individual access
 are not yet verified.
 
@@ -16,8 +21,8 @@ Free For Charity already has a [contributor ladder](https://ffcadmin.org/contrib
 uses those steps and doesn't add a second ladder.
 
 It differs in one place. The ladder names write access only at Maintainer. Here it could come earlier, but only on
-sites that aren't live, and only until they go live. Which step would open the group, and which step makes someone
-an approver, is still to be decided.
+sites that aren't live, and only until they go live. New volunteers start in the group. Which step makes someone
+an approver is still to be decided.
 
 ## What access is needed for what
 

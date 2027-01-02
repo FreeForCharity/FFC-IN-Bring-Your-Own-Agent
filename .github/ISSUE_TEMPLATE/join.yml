@@ -3,7 +3,7 @@ description: Ask to be cleared for real charity tasks after your first practice 
 body:
   - type: markdown
     attributes:
-      value: This form is public. Don't put your email, phone number or any private details in it. It isn't how you join our GitHub organization. For that, text your GitHub username to Clarke at (520) 222-8104.
+      value: This form is public. Don't put your email, phone number or any private details in it. It isn't how you sign up or join our GitHub organization. For that, use our [volunteer form](https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity).
   - type: input
     id: agent
     attributes:
