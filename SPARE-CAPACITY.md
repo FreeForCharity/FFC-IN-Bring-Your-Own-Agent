@@ -68,13 +68,14 @@ Follow AGENTS.md and SPARE-CAPACITY.md in FreeForCharity/FFC-IN-Bring-Your-Own-A
 
 | | Your home charity | Another charity |
 | --- | --- | --- |
-| Your access | Whatever you already have there | None is needed. Work in your own fork |
+| Your access | Whatever you already have there | None until we add you to a group for it. Work in your own fork |
 | Where tasks come from | Your charity and its open issues | Only issues labeled `agent-welcome`, on [sites that qualify](WHICH-SITES.md) |
 | Who decides the wording | Your charity | That charity |
 | Who approves | Whoever does today. Nothing here changes that | That site's manager or a Free For Charity approver, never you |
 
-Being trusted on one site doesn't carry over to another. You don't get write access to other charities'
-repos for this, and you don't need it.
+Being trusted on one site doesn't carry over to another. To help other charities, you join our GitHub organization, and
+membership alone doesn't let you change other charities' repos. Until we add you to a group for one, your own fork
+is enough.
 
 You do need a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
 before your first task elsewhere. Work already merged on your own charity's site counts as your practice.
