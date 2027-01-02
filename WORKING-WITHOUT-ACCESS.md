@@ -34,10 +34,12 @@ An agent in the cloud may only do some of them, and you do the rest by hand.
 | Claude Code | All four steps through `gh` | It works with the repos you attach, and [`gh pr` and `gh issue` don't work there](https://code.claude.com/docs/en/cloud-environments#github-proxy). Start it on your fork, then post the claim and open the pull request yourself if it can't |
 | Codex | All four steps through `gh` | A user reports that its GitHub plugin [can't make a fork](https://github.com/openai/codex/issues/65441) but can use one that exists. Make the fork yourself first |
 | GitHub Copilot | Through `gh` in its command line version | Its cloud agent [needs write access](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations), so run it in your own fork |
-| Grok, Gemini, Muse and others | Any agent that can run `gh` | Not confirmed yet. Do the claim and the pull request by hand |
+| Google Gemini, in Antigravity | Through `gh` in its terminal | Not confirmed yet. Do the claim and the pull request by hand |
+| Meta Muse | You use it from its app or the web, not through `gh`. See the next column | It makes branches, issues and pull requests through [Meta's GitHub app](https://github.com/apps/meta-muse-ai), and has on Free For Charity's own sites. Make the fork yourself first and connect Muse to it. If it can't claim the task or open the pull request from a fork, do that step by hand. The [Muse guide](https://ffcadmin.org/guides/meta-muse/#first-task) has the steps |
+| Grok and others | Any agent that can run `gh` | Not confirmed yet. Do the claim and the pull request by hand |
 
-This comes from each company's pages and public reports. Nobody has tested it here yet, so correct it
-when you find something different.
+This comes from each company's pages, public reports and our own use. Nobody has tested the fork steps here
+yet, so correct it when you find something different.
 
 **Doing a step by hand:** post the claim as a comment on the issue. For the pull request, open your fork on
 GitHub and press **Contribute**, then **Open pull request**.

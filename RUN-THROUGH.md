@@ -16,6 +16,8 @@ it, pick another issue labeled `good first issue`.
 
 - [ ] The worker's agent runs on their own computer, and `gh auth status` shows the worker's own GitHub name.
 - [ ] The worker has Node 24 or newer and pnpm, which this site needs for its checks.
+- [ ] **With an agent that works in the cloud, such as Meta Muse,** skip the agent and Node lines above. Instead, the
+  agent is connected to the worker's own GitHub account, the worker has made the fork, and GitHub runs the checks.
 - [ ] The approver is signed in to GitHub as themselves.
 
 ## The steps
