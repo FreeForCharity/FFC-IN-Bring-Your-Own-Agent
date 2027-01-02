@@ -1,7 +1,7 @@
 # Working on a charity's site without access to it
 
-First [join our GitHub organization](CONTRIBUTING.md#your-path), as everyone who works on our sites does. We give
-access by group, and GitHub only lets members into a group.
+First [join our GitHub organization](CONTRIBUTING.md#your-path), as every volunteer does. We give
+volunteers access by group, and GitHub only lets members into a group.
 
 Until you are in a group for a site, you can still help with it. Your agent works in a **fork**, which is your own copy, and
 sends the change back as a pull request. Every public Free For Charity repo allowed forks when this was

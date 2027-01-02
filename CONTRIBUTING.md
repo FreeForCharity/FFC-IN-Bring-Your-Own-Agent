@@ -4,8 +4,9 @@ You bring your own agent and your own account. You stay responsible for what it 
 
 ## Your path
 
-1. **Join our GitHub organization.** Everyone who works on our sites does, because we give access by group and
-   GitHub only lets members into a group. Text your GitHub username to Clarke at (520) 222-8104, or ask at
+1. **Join our GitHub organization.** Every volunteer does, because we give volunteers access by
+   group and GitHub only lets members into a group. If you only look after your own charity's site, you don't need
+   to. Text your GitHub username to Clarke at (520) 222-8104, or ask at
    Wednesday office hours. GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you
    open it: a 404 page means you are signed out or in another account. Joining alone doesn't let you change a site.
 2. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).

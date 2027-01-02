@@ -73,7 +73,7 @@ Follow AGENTS.md and SPARE-CAPACITY.md in FreeForCharity/FFC-IN-Bring-Your-Own-A
 | Who decides the wording | Your charity | That charity |
 | Who approves | Whoever does today. Nothing here changes that | That site's manager or a Free For Charity approver, never you |
 
-Being trusted on one site doesn't carry over to another. You need to be a member of our GitHub organization, and
+Being trusted on one site doesn't carry over to another. To help other charities, you join our GitHub organization, and
 membership alone doesn't let you change other charities' repos. Until we add you to a group for one, your own fork
 is enough.
 
