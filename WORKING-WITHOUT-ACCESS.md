@@ -67,7 +67,8 @@ or local practice with a mentor is the fallback; do not seek or assume broader a
 ## Who may merge
 
 A [primary approver](APPROVERS.md), or that charity's own site manager for its words and pictures. Never the
-person whose agent made the change, even if they have the access.
+person whose agent made the change, even if they have the access. This is about volunteers'
+changes. A site manager still merges their own changes to their own charity's site.
 
 ## When a claim goes quiet
 
