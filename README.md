@@ -24,12 +24,14 @@ more sites without paying for the AI or having one person review every change.
 1. **Read the rules.** [CONTRIBUTING.md](CONTRIBUTING.md) is for you. [AGENTS.md](AGENTS.md) is for
    your agent. [SAFETY.md](SAFETY.md) is for both.
    **Approver?** Start with [APPROVERS.md](APPROVERS.md), then do the [run-through](RUN-THROUGH.md).
-2. **Practice.** Make your first low-risk change on
+2. **Join our GitHub organization.** [CONTRIBUTING.md](CONTRIBUTING.md#your-path) shows how. Volunteers get
+   access by group, and only members can be in one.
+3. **Practice.** Make your first low-risk change on
    [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
    It is a practice site, so it is a safe place to learn.
-3. **Join.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
+4. **Ask for real tasks.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    once your first change is merged.
-4. **Pick real work.** Take an unclaimed task from the live list below.
+5. **Pick real work.** Take an unclaimed task from the live list below.
 
 **Already look after a charity's site?** Your own charity always comes first, and your spare capacity can
 help others. [SPARE-CAPACITY.md](SPARE-CAPACITY.md) shows how, and how to choose the kinds of task you prefer.
