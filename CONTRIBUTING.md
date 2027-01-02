@@ -4,13 +4,19 @@ You bring your own agent and your own account. You stay responsible for what it 
 
 ## Your path
 
-1. **Join our GitHub organization.** Every volunteer does, because we give volunteers access by
-   group and GitHub only lets members into a group. If you only look after your own charity's site, you don't need
-   to. Text your GitHub username to Clarke at (520) 222-8104, or ask at
-   Wednesday office hours. GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you
-   open it: a 404 page means you are signed out or in another account. Joining alone doesn't let you change a site.
+1. **Sign up and join our GitHub organization.** Every volunteer joins, because our shared task list is there, and
+   because we give volunteers access by group and GitHub only lets members into a group. If you only look after your
+   own charity's site, you don't need to. Sign up on our
+   [volunteer form](https://www.zeffy.com/en-US/ticketing/volunteer-with-free-for-charity), which asks for your GitHub username.
+   GitHub then emails you an invitation that lasts 7 days. Sign in to GitHub before you open it: a 404 page means you
+   are signed out or in another account. If you signed up and nothing came, text Clarke at (520) 222-8104.
+
+   Joining alone doesn't let you change a site. We plan to start new volunteers in a group for charity websites that
+   aren't live yet. That group isn't set up yet, so until we tell you that you are in one, work in your own copy of a
+   site.
 2. **Practice** on [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org).
-   Get one small change merged.
+   Finish one task: get a small change merged, or post a report on the task that an
+   [approver](#who-approves) accepts there.
 3. **Ask for real tasks** with a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
    that says who at Free For Charity knows you.
 4. **Do real tasks** from the [live list](README.md#the-live-task-list). If you look after a charity's site,
@@ -49,7 +55,7 @@ training merges also require verified deployment readiness.
 | Kind of change | Approver |
 | --- | --- |
 | Words and pictures on one charity's site | That charity's own site manager, or a Free For Charity approver |
-| Everything else open to volunteers | A Free For Charity approver |
+| Everything else open to volunteers, and practice reports | A Free For Charity approver |
 
 The Free For Charity approvers right now are Clarke Moyer (`clarkemoyer`), founder, and Tyler Carlotto
 (`Tyler-Carlotto`), secretary. Nobody approves their own work. [APPROVERS.md](APPROVERS.md) describes the role.

@@ -30,7 +30,7 @@ more sites without paying for the AI or having one person review every change.
    [Make a Calendar Invite](https://github.com/FreeForCharity/FFC-EX-makeacalendarinvite.org/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
    It is a practice site, so it is a safe place to learn.
 4. **Ask for real tasks.** Open a [join request](https://github.com/FreeForCharity/FFC-IN-Bring-Your-Own-Agent/issues/new?template=join.yml)
-   once your first change is merged.
+   once your first change is merged or your report is accepted.
 5. **Pick real work.** Take an unclaimed task from the live list below.
 
 **Already look after a charity's site?** Your own charity always comes first, and your spare capacity can
