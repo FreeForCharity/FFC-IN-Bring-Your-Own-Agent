@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "mode": "synthetic",
+  "repo": "FreeForCharity/FFC-EX-makeacalendarinvite.org",
+  "issue": 900001,
+  "login": "demo-claude",
+  "agent": "Claude",
+  "role": "worker",
+  "stage": "candidate",
+  "observed_at": "2026-12-31T04:00:00Z",
+  "claim_comment_id": null,
+  "pr_number": null,
+  "head_sha": null,
+  "checks": "not-run",
+  "next": "verify-source"
+}

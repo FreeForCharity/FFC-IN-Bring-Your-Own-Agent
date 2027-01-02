@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "stop_requested": false,
+  "limit_reached": false,
+  "stop_at": "2026-12-31T05:00:00Z",
+  "home_status": "none",
+  "home_checked_at": "2026-12-31T03:59:00Z",
+  "review_checked_at": "2026-12-31T03:59:00Z",
+  "review_waiting_since": [],
+  "outside_open_pr_count": 0,
+  "outside_live_claim_count": 0,
+  "preferred_kinds": [],
+  "allow_other_kinds": true,
+  "tasks": [
+    {
+      "repo": "FreeForCharity/FFC-EX-makeacalendarinvite.org",
+      "number": 101,
+      "public": true,
+      "state": "open",
+      "checked_at": "2026-12-31T03:59:00Z",
+      "created_at": "2026-12-29T03:00:00Z",
+      "labels": [
+        "agent-welcome"
+      ],
+      "assigned": false,
+      "linked_open_pr": false,
+      "linked_prs_checked_at": "2026-12-31T03:59:00Z",
+      "scope_verified": true,
+      "claim_scan_complete": true,
+      "claim_events": [
+        {
+          "id": 1,
+          "author": "demo-claude",
+          "agent": "Claude",
+          "at": "2026-12-31T03:59:00Z",
+          "kind": "CLAIM",
+          "eligible_author": true
+        }
+      ]
+    },
+    {
+      "repo": "FreeForCharity/FFC-EX-makeacalendarinvite.org",
+      "number": 102,
+      "public": true,
+      "state": "open",
+      "checked_at": "2026-12-31T03:59:00Z",
+      "created_at": "2026-12-29T03:00:00Z",
+      "labels": [
+        "agent-welcome"
+      ],
+      "assigned": false,
+      "linked_open_pr": false,
+      "linked_prs_checked_at": "2026-12-31T03:59:00Z",
+      "scope_verified": true,
+      "claim_scan_complete": true,
+      "claim_events": []
+    }
+  ]
+}

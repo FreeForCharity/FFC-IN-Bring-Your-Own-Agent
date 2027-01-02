@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "version": 1,
+    "stop_requested": null,
+    "limit_reached": null,
+    "stop_at": null,
+    "home_status": null,
+    "home_checked_at": null,
+    "review_checked_at": null,
+    "review_waiting_since": null,
+    "outside_open_pr_count": null,
+    "outside_live_claim_count": null,
+    "preferred_kinds": [],
+    "allow_other_kinds": false
+  },
+  "tasks": [
+    {
+      "repo": "FreeForCharity/FFC-EX-makeacalendarinvite.org",
+      "number": 60,
+      "scope_verified": null,
+      "scope_checked_at": null,
+      "linked_open_pr": null,
+      "linked_prs_checked_at": null,
+      "eligible_authors": {},
+      "eligible_checked_at": null,
+      "site": null
+    }
+  ]
+}
