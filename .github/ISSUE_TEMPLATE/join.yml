@@ -3,7 +3,7 @@ description: Ask to be cleared for real charity tasks after your first practice 
 body:
   - type: markdown
     attributes:
-      value: This form is public. Don't put your email, phone number or any private details in it.
+      value: This form is public. Don't put your email, phone number or any private details in it. It isn't how you join our GitHub organization. For that, text your GitHub username to Clarke at (520) 222-8104.
   - type: input
     id: agent
     attributes:
@@ -46,6 +46,8 @@ body:
     attributes:
       label: Your part
       options:
+        - label: I accepted the invitation to the FreeForCharity GitHub organization.
+          required: true
         - label: I run the agent on my own account and will never share a login, key or credits.
           required: true
         - label: I read every change myself before I send it.

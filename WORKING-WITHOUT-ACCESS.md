@@ -1,6 +1,9 @@
 # Working on a charity's site without access to it
 
-You don't need write access to a charity's repo. Your agent works in a **fork**, which is your own copy, and
+First [join our GitHub organization](CONTRIBUTING.md#your-path), as every volunteer does. We give
+volunteers access by group, and GitHub only lets members into a group.
+
+Until you are in a group for a site, you can still help with it. Your agent works in a **fork**, which is your own copy, and
 sends the change back as a pull request. Every public Free For Charity repo allowed forks when this was
 checked on December 29, 2026.
 
@@ -64,7 +67,8 @@ or local practice with a mentor is the fallback; do not seek or assume broader a
 ## Who may merge
 
 A [primary approver](APPROVERS.md), or that charity's own site manager for its words and pictures. Never the
-person whose agent made the change, even if they have the access.
+person whose agent made the change, even if they have the access. This is about volunteers'
+changes. A site manager still merges their own changes to their own charity's site.
 
 ## When a claim goes quiet
 
